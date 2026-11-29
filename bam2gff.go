@@ -354,7 +354,7 @@ CIGAR_LOOP: // Iterate over CIGAR:
 
 			// Match, mismatch or deletion - add to current exon length:
 		case sam.CigarDeletion:
-			if length < maxDel {
+			if maxDel < 0 || length <= maxDel {
 				currBlockLen += length
 			} else {
 				exonStart := currBlockStart              // Previous exon starting here.
